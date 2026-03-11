@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>プール監視員 コンプライアンス教育</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --deep: #0d1f3c;
+    --blue: #1a4a8a;
+    --cyan: #00b4d8;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --green: #10b981;
+    --white: #f0f4f8;
+    --gray: #94a3b8;
+    --card: #111e35;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Noto Sans JP', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: linear-gradient(135deg, var(--deep) 0%, #0a2240 100%);
+    border-bottom: 3px solid var(--cyan);
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at center, rgba(0,180,216,0.08) 0%, transparent 60%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+  .header-badge {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.2rem 0.8rem;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+  }
+  header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    letter-spacing: 0.05em;
+    color: var(--white);
+    position: relative;
+    z-index: 1;
+  }
+  header h1 span { color: var(--cyan); }
+  header p {
+    color: var(--gray);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== INTRO BOX ===== */
+  .intro {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+  }
+  .intro-box {
+    background: linear-gradient(135deg, #1a2a45, #0f1e38);
+    border: 1px solid var(--cyan);
+    border-left: 4px solid var(--cyan);
+    border-radius: 8px;
+    padding: 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+  .intro-box strong { color: var(--cyan); }
+
+  /* ===== TABS ===== */
+  .tabs-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 1.5rem 3rem;
+  }
+  .tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: var(--card);
+    border: 1px solid #1e3a5f;
+    color: var(--gray);
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 700;
+    transition: all 0.2s;
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+  }
+  .tab-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+  .tab-btn.active {
+    background: var(--blue);
+    border-color: var(--cyan);
+    color: var(--white);
+  }
+
+  /* ===== CASE PANEL ===== */
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ===== CASE CARD ===== */
+  .case-card {
+    background: var(--card);
+    border: 1px solid #1e3a5f;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+  .case-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .case-header:hover { background: rgba(0,180,216,0.05); }
+  .case-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--cyan);
+    min-width: 2.5rem;
+    line-height: 1;
+  }
+  .case-title-wrap { flex: 1; }
+  .case-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+  .label-red { color: var(--red); }
+  .label-amber { color: var(--amber); }
+  .label-cyan { color: var(--cyan); }
+  .case-title-text {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .severity-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .sev-critical { background: rgba(239,68,68,0.2); color: var(--red); border: 1px solid var(--red); }
+  .sev-serious { background: rgba(245,158,11,0.2); color: var(--amber); border: 1px solid var(--amber); }
+  .sev-moderate { background: rgba(0,180,216,0.15); color: var(--cyan); border: 1px solid var(--cyan); }
+  .chevron {
+    color: var(--gray);
+    font-size: 1.2rem;
+    transition: transform 0.3s;
+    min-width: 1.2rem;
+  }
+  .case-card.open .chevron { transform: rotate(180deg); }
+
+  .case-body {
+    display: none;
+    padding: 0 1.5rem 1.5rem;
+    border-top: 1px solid #1e3a5f;
+  }
+  .case-card.open .case-body { display: block; }
+
+  .fact-box {
+    background: rgba(10,22,40,0.8);
+    border-left: 3px solid var(--cyan);
+    border-radius: 0 6px 6px 0;
+    padding: 1rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #c8d8ec;
+  }
+  .fact-box .fact-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 0.5rem;
+  }
+
+  .law-grid {
+    display: grid;
+    gap: 0.8rem;
+    margin: 1rem 0;
+  }
+  .law-item {
+    background: rgba(239,68,68,0.08);
+    border: 1px solid rgba(239,68,68,0.3);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    font-size: 0.88rem;
+  }
+  .law-item.amber {
+    background: rgba(245,158,11,0.08);
+    border-color: rgba(245,158,11,0.3);
+  }
+  .law-name {
+    font-weight: 700;
+    color: var(--red);
+    margin-bottom: 0.3rem;
+    font-size: 0.85rem;
+  }
+  .law-item.amber .law-name { color: var(--amber); }
+  .law-desc {
+    color: #a8bcd4;
+    line-height: 1.6;
+    font-size: 0.85rem;
+  }
+
+  .point-box {
+    background: rgba(16,185,129,0.08);
+    border: 1px solid rgba(16,185,129,0.3);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+  }
+  .point-box .point-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 0.5rem;
+  }
+  .point-box p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: #a8f0d0;
+  }
+
+  section-title {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--gray);
+    margin: 1rem 0 0.5rem;
+    text-transform: uppercase;
+  }
+
+  /* ===== QUIZ ===== */
+  .quiz-section { }
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid #1e3a5f;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .quiz-q {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.7;
+    color: var(--white);
+  }
+  .quiz-q .q-num {
+    color: var(--cyan);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    margin-right: 0.5rem;
+  }
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+  }
+  .quiz-opt {
+    background: rgba(26,74,138,0.15);
+    border: 1px solid #1e3a5f;
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--white);
+    text-align: left;
+    transition: all 0.2s;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--cyan); background: rgba(0,180,216,0.1); }
+  .quiz-opt.correct { background: rgba(16,185,129,0.15); border-color: var(--green); color: #a8f0d0; }
+  .quiz-opt.wrong { background: rgba(239,68,68,0.15); border-color: var(--red); color: #fca5a5; }
+  .quiz-opt:disabled { cursor: default; }
+
+  .quiz-answer {
+    display: none;
+    background: rgba(10,22,40,0.8);
+    border-left: 3px solid var(--green);
+    border-radius: 0 6px 6px 0;
+    padding: 1rem;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: #c8d8ec;
+    margin-top: 0.5rem;
+  }
+  .quiz-answer.show { display: block; animation: fadeIn 0.3s ease; }
+  .quiz-answer strong { color: var(--green); }
+
+  /* ===== SUMMARY ===== */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .summary-card {
+    background: var(--card);
+    border: 1px solid #1e3a5f;
+    border-radius: 10px;
+    padding: 1.2rem;
+    text-align: center;
+  }
+  .summary-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+  .summary-card h3 { font-size: 0.85rem; color: var(--gray); margin-bottom: 0.3rem; }
+  .summary-card p { font-size: 1.4rem; font-weight: 900; color: var(--white); }
+  .summary-card .highlight { color: var(--red); }
+
+  .pledge-box {
+    background: linear-gradient(135deg, #0d1e3a, #0a2240);
+    border: 2px solid var(--cyan);
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+  }
+  .pledge-box h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.05em;
+    color: var(--cyan);
+    margin-bottom: 1rem;
+  }
+  .pledge-box p {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: #c8d8ec;
+    margin-bottom: 1.5rem;
+  }
+  .pledge-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    text-align: left;
+    margin-bottom: 1.5rem;
+  }
+  .pledge-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .pledge-item::before {
+    content: '✓';
+    color: var(--green);
+    font-weight: 900;
+    margin-top: 0.1rem;
+  }
+  .sign-area {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+  .sign-field {
+    border-bottom: 2px solid var(--gray);
+    padding: 0.3rem 1rem;
+    min-width: 160px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--gray);
+  }
+
+  /* ===== PROGRESS ===== */
+  .progress-bar-wrap {
+    background: #1e3a5f;
+    border-radius: 4px;
+    height: 4px;
+    margin: 0.5rem 0 1.5rem;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--blue));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+  }
+
+  .score-display {
+    text-align: center;
+    margin: 1rem 0;
+    padding: 1rem;
+    background: var(--card);
+    border-radius: 8px;
+    border: 1px solid #1e3a5f;
+  }
+  .score-display .score-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--cyan);
+    line-height: 1;
+  }
+  .score-display p { color: var(--gray); font-size: 0.85rem; }
+
+  @media (max-width: 600px) {
+    .tabs { flex-direction: column; }
+    .tab-btn { min-width: auto; }
+    .case-header { padding: 0.8rem 1rem; }
+    .case-body { padding: 0 1rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">コンプライアンス教育資料</div>
+  <h1>プール監視員<br><span>現任教育</span></h1>
+  <p>「知らなかった」では済まされない。責任者として守るべきルールと法律。</p>
+</header>
+
+<div class="intro">
+  <div class="intro-box">
+    <strong>この資料について</strong><br>
+    本資料は、過去に実際の現場で発生した不適切行為をもとに作成した教育用ケーススタディです。登場する事例はすべて<strong>「一発解任」または「法的責任」に相当する重大な違反</strong>です。「モラルの問題」ではなく「法律・契約違反」として認識し、自分自身の行動を振り返る機会としてください。
+  </div>
+</div>
+
+<div class="tabs-container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showPanel('cases-a', this)">⚠ 施設私物化</button>
+    <button class="tab-btn" onclick="showPanel('cases-b', this)">🚫 安全義務違反</button>
+    <button class="tab-btn" onclick="showPanel('cases-c', this)">🔴 ハラスメント</button>
+    <button class="tab-btn" onclick="showPanel('quiz', this)">✏ 確認テスト</button>
+    <button class="tab-btn" onclick="showPanel('pledge', this)">📋 誓約</button>
+  </div>
+
+  <!-- ===== PANEL A: 施設私物化 ===== -->
+  <div id="cases-a" class="panel active">
+
+    <div class="case-card" id="c1">
+      <div class="case-header" onclick="toggleCase('c1')">
+        <div class="case-number">01</div>
+        <div class="case-title-wrap">
+          <div class="case-label label-red">施設の無断使用</div>
+          <div class="case-title-text">プールの洗面台で水着を洗い、敷地内に干した</div>
+        </div>
+        <div class="severity-badge sev-serious">重大</div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="case-body">
+        <div class="fact-box">
+          <div class="fact-title">実際に起きたこと</div>
+          プール開放終了後、責任者が洗面台で私物の水着を洗い、学校の敷地内に無断で干していた。「誰も来ない場所だから問題ない」と本人は認識していた。
+        </div>
+        <section-title>該当する法律・違反</section-title>
+        <div class="law-grid">
+          <div class="law-item">
+            <div class="law-name">窃盗罪（刑法235条・245条）</div>
+            <div class="law-desc">水道水および電気は「財物」。業務外の私的使用は公共財産の無断使用にあたる。「少量だから」は免責理由にならない。</div>
+          </div>
+          <div class="law-item amber">
+            <div class="law-name">施設管理権の侵害・善管注意義務違反（民法400条）</div>
+            <div class="law-desc">責任者に与えられた権限は「業務遂行のため」に限定される。施設を個人の洗濯・乾燥スペースとして使用することは、委託契約の範囲を超えた権限の濫用。</div>
+          </div>
+        </div>
+        <div class="point-box">
+          <div class="point-title">教訓</div>
+          <p>「自分の学校だから」「誰も見ていないから」ではなく、学校の水道・電気・敷地はすべて<strong style="color:var(--green)">公費（税金）で賄われた公共財産</strong>。責任者であることは「私物化できる権限」ではなく「守る義務を負う立場」である。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card" id="c2">
+      <div class="case-header" onclick="toggleCase('c2')">
+        <div class="case-number">02</div>
+        <div class="case-title-wrap">
+          <div class="case-label label-red">持ち込み電化製品の使用</div>
+          <div class="case-title-text">電気ケトルを持ち込み学校の電気でコーヒーを沸かした</div>
+        </div>
+        <div class="severity-badge sev-serious">重大</div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="case-body">
+        <div class="fact-box">
+          <div class="fact-title">実際に起きたこと</div>
+          休憩中に私物のティファール（電気ケトル、消費電力1200W）を学校のコンセントに接続し、コーヒーを沸かして飲んでいた。「休憩時間なのだから自由」と主張。
+        </div>
+        <div class="law-grid">
+          <div class="law-item">
+            <div class="law-name">電気窃盗罪（刑法245条）</div>
+            <div class="law-desc">刑法は「電気は財物とみなす」と規定。1200Wの使用は確実に公費を消費しており、無断使用は窃盗罪を構成する。</div>
+          </div>
+          <div class="law-item amber">
+            <div class="law-name">火災予防条例・施設管理規則違反</div>
+            <div class="law-desc">学校施設は持ち込み電化製品を原則禁止。高出力機器は配線への過負荷・火災リスクを生む。善管注意義務として「施設を火災から守る義務」も負う。</div>
+          </div>
+        </div>
+        <div class="point-box">
+          <div class="point-title">追加リスク：お湯を沸かしている間に監視が途切れる</div>
+          <p>もしお湯が沸く間の数分に事故が起きれば「コーヒーを淹れていた」という事実は<strong style="color:var(--green)">重過失の証拠</strong>として使われる。休憩中も含め、監視態勢を乱す行為はすべて職務怠慢となる。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card" id="c3">
+      <div class="case-header" onclick="toggleCase('c3')">
+        <div class="case-number">03</div>
+        <div class="case-title-wrap">
+          <div class="case-label label-red">公共財産の窃取</div>
+          <div class="case-title-text">「ひとつどうぞ」と言われた学校の柿を全部とった</div>
+        </div>
+        <div class="severity-badge sev-serious">重大</div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="case-body">
+        <div class="fact-box">
+          <div class="fact-title">実際に起きたこと</div>
+          学校の主事が「良かったらひとつどうぞ」と声をかけたところ、木になっていた柿をすべて採取して持ち去った。本人は「許可が出た」と認識していた。
+        </div>
+        <div class="law-grid">
+          <div class="law-item">
+            <div class="law-name">窃盗罪（刑法235条）</div>
+            <div class="law-desc">「ひとつ」の許可は「ひとつ」に限定される。それ以上は占有者（学校）の意思に反する取得であり窃盗罪を構成する。</div>
+          </div>
+          <div class="law-item amber">
+            <div class="law-name">器物損壊罪の可能性（刑法261条）</div>
+            <div class="law-desc">採取の過程で枝を折るなど樹木を傷つけた場合、器物損壊罪も成立し得る。</div>
+          </div>
+        </div>
+        <div class="point-box">
+          <div class="point-title">教訓：「常識的な判断力の欠如」が示すもの</div>
+          <p>「ひとつ→全部」という解釈は、ルールや仕様書を<strong style="color:var(--green)">自分に都合よく拡大解釈する習慣</strong>の表れ。この思考回路が「客が少ないから監視を1人にする」「気持ち悪いから水着を脱いでいい」といった重大な安全違反につながる。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card" id="c4">
+      <div class="case-header" onclick="toggleCase('c4')">
+        <div class="case-number">04</div>
+        <div class="case-title-wrap">
+          <div class="case-label label-amber">勤務中のスマホ使用・充電</div>
+          <div class="case-title-text">着任直後から私物のスマホを充電しLINEをし続けた</div>
+        </div>
+        <div class="severity-badge sev-serious">重大</div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="case-body">
+        <div class="fact-box">
+          <div class="fact-title">実際に起きたこと</div>
+          プール着任後すぐに学校のコンセントでスマホを充電し、業務中もLINEを続けていた。「監視の合間なのだから問題ない」という認識。
+        </div>
+        <div class="law-grid">
+          <div class="law-item">
+            <div class="law-name">電気窃盗罪（刑法245条）</div>
+            <div class="law-desc">スマホ充電も無断使用は同様に電気の窃取にあたる。</div>
+          </div>
+          <div class="law-item amber">
+            <div class="law-name">業務専念義務違反・職務怠慢</div>
+            <div class="law-desc">スマホ操作中は視野が画面に限定され、プール全体の監視が不可能になる。これは「目隠しをして監視している」に等しく、事故発生時には重過失の根拠となる。</div>
+          </div>
+        </div>
+        <div class="point-box">
+          <div class="point-title">教訓</div>
+          <p>監視業務中のスマホ操作は<strong style="color:var(--green)">一切禁止</strong>。「LINEを1分確認する間に子供が沈む」。この認識を全スタッフで共有すること。</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /panel-a -->
+
+  <!-- ===== PANEL B: 安全義務違反 ===== -->
+  <div id="cases-b" class="panel">
+
+    <div class="case-card" id="c5">
+      <div class="case-header" onclick="toggleCase('c5')">
+        <div class="case-number">05</div>
+        <div class="case-title-wrap">
+          <div class="case-label label-red">仕様書違反・安全管理放棄</div>
+          <div class="case-title-text">「客が少ない」を理由に監視員を仕様書の基準より減らした</div>
+        </div>
+        <div class="severity-badge sev-critical">即時解任</div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="case-body">
+        <div class="fact-box">
+          <div class="fact-title">実際に起きたこと</div>
+          仕様書では「パトロール（立って監視する人員）を2名以上配置」と明記されているにもかかわらず、来場者が少ない日は責任者の独断で1名体制にしていた。「これくらい大丈夫」という判断。
+        </div>
+        <div class="law-grid">
+          <div class="law-item">
+            <div class="law-name">業務委託契約の不履行</div>
+            <div class="law-desc">仕様書記載の人員配置は発注者（自治体・学校）との絶対的な契約事項。現場責任者に変更権限はない。発覚時は会社全体の契約解除・指名停止につながる。</div>
+          </div>
+          <div class="law-item">
+            <div class="law-name">業務上過失致死傷罪（刑法211条）</div>
+            <div class="law-desc">1名体制時に溺水事故が発生した場合、「救助・通報・他の利用者の避難誘導」を同時にこなすことは物理的に不可能。「予見できたのに回避しなかった」として重過失を問われる。</div>
+          </div>
+        </div>
+        <div class="point-box">
+          <div class="point-title">重要：「何も起きなかった」は「正しかった」ではない</div>
+          <p>人数を減らして事故が起きなかったのは「運が良かっただけ」。次の日も運が続く保証はない。<strong style="color:var(--green)">仕様書の数字は命を守るための最低基準</strong>であり、現場の裁量で変更できるものではない。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card" id="c6">
+      <div class="case-header" onclick="toggleCase('c6')">
+        <div class="case-number">06</div>
+        <div class="case-title-wrap">
+          <div class="case-label label-red">仕様書違反・救助能力の放棄</div>
+          <div class="case-title-text">水中確認後に水着を脱ぎ、スタッフにも脱ぐよう指示した</div>
+        </div>
+        <div class="severity-badge sev-critical">即時解任</div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="case-body">
+        <div class="fact-box">
+          <div class="fact-title">実際に起きたこと</div>
+          仕様書に「勤務中は水着を着用すること」と明記されているにもかかわらず、水中確認後は自分も水着を脱いでいた。さらに「気持ち悪いだろうから脱いでいいよ」とスタッフにも告げ、実際に複数の女性スタッフが業務中に水着を着ていない状態だった。ユニフォームのTシャツにはブラのパッドを縫い付けていた。
+        </div>
+        <div class="law-grid">
+          <div class="law-item">
+            <div class="law-name">業務委託契約の不履行・救助義務の放棄</div>
+            <div class="law-desc">水着着用義務は「緊急時に即座に入水救助できる状態を保つ」ための契約条項。脱ぐことは物理的に救助能力を失うことを意味する。</div>
+          </div>
+          <div class="law-item">
+            <div class="law-name">業務上過失致死傷罪（刑法211条）／教唆</div>
+            <div class="law-desc">自身の違反だけでなく、スタッフへの「脱いでいい」という指示は、部下に契約違反を教唆し、スタッフを法的リスクに晒す行為。事故時は指示した責任者の責任も問われる。</div>
+          </div>
+        </div>
+        <div class="point-box">
+          <div class="point-title">教訓：「水着は救助装備」</div>
+          <p>「気持ち悪い」は業務を優先する理由にならない。<strong style="color:var(--green)">退勤打刻まで水着は救助のための装備品</strong>。上司から「脱いでいい」と言われても従う義務はない。仕様書が最優先。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card" id="c7">
+      <div class="case-header" onclick="toggleCase('c7')">
+        <div class="case-number">07</div>
+        <div class="case-title-wrap">
+          <div class="case-label label-red">職務放棄・虚偽勤務</div>
+          <div class="case-title-text">プール終了40分前にスタッフを帰宅させ自身も離脱した</div>
+        </div>
+        <div class="severity-badge sev-critical">即時解任</div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="case-body">
+        <div class="fact-box">
+          <div class="fact-title">実際に起きたこと</div>
+          プール開放16:00終了・スタッフ業務16:20まで。当日勤務のスタッフと15:40に最寄り駅で遭遇。プールは学校6階・徒歩10分の距離。逆算すると15:20〜30頃には現場を離れていた計算。理由は「客が来なかったからみんなのために帰した」。仕様書には「基準に達しない場合も待機」と明記。
+        </div>
+        <div class="law-grid">
+          <div class="law-item">
+            <div class="law-name">賃金詐欺・不正受給（詐欺罪 刑法246条の可能性）</div>
+            <div class="law-desc">実際には働いていない時間分の賃金を受け取ることは、会社・自治体に対する詐欺。「帰していい」という指示は公金の不正分配を主導した行為。</div>
+          </div>
+          <div class="law-item amber">
+            <div class="law-name">契約不履行・施設管理の放棄</div>
+            <div class="law-desc">仕様書の「待機」義務を無視した契約違反。無人となった時間帯に関係者が来た場合、安全管理義務を果たせない状態が発生していた。</div>
+          </div>
+        </div>
+        <div class="point-box">
+          <div class="point-title">「みんなのため」は免罪符にならない</div>
+          <p>スタッフに「早く帰っていい」と告げることは優しさではなく、<strong style="color:var(--green)">会社のリソース（賃金と安全）を横領して恩を売る行為</strong>。その責任者が去った後、スタッフが「別のプールでも早帰りできる」という誤認を持ち続けることも問題となる。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card" id="c8">
+      <div class="case-header" onclick="toggleCase('c8')">
+        <div class="case-number">08</div>
+        <div class="case-title-wrap">
+          <div class="case-label label-red">ルール逸脱・隠蔽の強要</div>
+          <div class="case-title-text">持ち込み禁止の浮き輪を許可し「会社に内緒に」と口止め</div>
+        </div>
+        <div class="severity-badge sev-critical">即時解任</div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="case-body">
+        <div class="fact-box">
+          <div class="fact-title">実際に起きたこと</div>
+          持ち込み禁止の浮き輪を持参した利用者に「今日だけ特別ですよ」と許可。その後スタッフに「会社には内緒にしておいてくださいね」と口止めを指示した。
+        </div>
+        <div class="law-grid">
+          <div class="law-item">
+            <div class="law-name">業務妨害・安全基準の独断変更</div>
+            <div class="law-desc">禁止品には必ず「禁止の理由（安全上の根拠）」がある。責任者が独断で許可することは、自治体・学校との契約で定めた安全基準を無効化する重大な契約違反。</div>
+          </div>
+          <div class="law-item">
+            <div class="law-name">パワーハラスメント（口止め強要）</div>
+            <div class="law-desc">「会社に内緒で」という指示はスタッフを不正の共犯者にする行為。下位の立場のスタッフが断りにくい状況を利用した心理的強制であり、パワハラの構成要件を満たす。</div>
+          </div>
+        </div>
+        <div class="point-box">
+          <div class="point-title">「上司から内緒と言われたら」</div>
+          <p><strong style="color:var(--green)">「会社に内緒で」という指示には従う義務がない</strong>。それはあなたを守る指示ではなく、上司の保身のためにあなたをリスクに巻き込む言葉。速やかに上位管理者に報告すること。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card" id="c9">
+      <div class="case-header" onclick="toggleCase('c9')">
+        <div class="case-number">09</div>
+        <div class="case-title-wrap">
+          <div class="case-label label-amber">法令違反</div>
+          <div class="case-title-text">学校敷地内で喫煙していた</div>
+        </div>
+        <div class="severity-badge sev-critical">即時解任</div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="case-body">
+        <div class="fact-box">
+          <div class="fact-title">実際に起きたこと</div>
+          プール開放時間中、学校敷地内で喫煙。「人が来ない場所だから」という認識。
+        </div>
+        <div class="law-grid">
+          <div class="law-item">
+            <div class="law-name">健康増進法違反（第33条等・30万円以下の過料）</div>
+            <div class="law-desc">2020年4月改正施行により、学校は「第一種施設」として敷地内全面禁煙が法律で義務付けられた。校舎内だけでなく、グラウンド・プールサイド・駐車場を含む敷地全域が対象。指導に従わない場合は過料が科される。</div>
+          </div>
+          <div class="law-item amber">
+            <div class="law-name">重過失失火罪の可能性（刑法116条）</div>
+            <div class="law-desc">吸い殻の不始末による火災発生時は重過失失火罪に問われる。学校施設での出火は被害規模が甚大になる可能性がある。</div>
+          </div>
+        </div>
+        <div class="point-box">
+          <div class="point-title">教訓</div>
+          <p>学校敷地内での喫煙は<strong style="color:var(--green)">単なるマナー違反ではなく犯罪</strong>。責任者であることは法律の適用外を意味しない。</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /panel-b -->
+
+  <!-- ===== PANEL C: ハラスメント ===== -->
+  <div id="cases-c" class="panel">
+
+    <div class="case-card" id="c10">
+      <div class="case-header" onclick="toggleCase('c10')">
+        <div class="case-number">10</div>
+        <div class="case-title-wrap">
+          <div class="case-label label-red">不同意わいせつ・パワハラ</div>
+          <div class="case-title-text">業務中に「偶然を装って」スタッフの手を握った</div>
+        </div>
+        <div class="severity-badge sev-critical">刑事事案</div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="case-body">
+        <div class="fact-box">
+          <div class="fact-title">実際に起きたこと</div>
+          コントロール（監視指令台）での隣り合った座席ポジションを利用し、「偶然を装って」スタッフの手を握った。スタッフは責任者という立場上、その場で拒絶することができず、長期間誰にも言えなかった。
+        </div>
+        <div class="law-grid">
+          <div class="law-item">
+            <div class="law-name">不同意わいせつ罪（刑法176条）</div>
+            <div class="law-desc">職場での上下関係・逃げられない状況を利用した身体接触は、「同意なき性的行為」として刑事罰の対象。「偶然を装う」行為は故意の証拠。</div>
+          </div>
+          <div class="law-item">
+            <div class="law-name">パワーハラスメント（労働施策総合推進法）</div>
+            <div class="law-desc">優越的な立場を利用した不適切な接触は、法律上のパワハラに該当。被害者が「言えなかった」という状況自体が、権力を使った抑圧の証拠となる。</div>
+          </div>
+        </div>
+        <div class="point-box">
+          <div class="point-title">被害を受けたスタッフへ</div>
+          <p>「我慢しなければいけない」「断ったら仕事に影響する」は間違い。<strong style="color:var(--green)">いかなる身体的接触も、あなたの同意なく行われた瞬間に違法</strong>。上位管理者への報告・相談を躊躇わないでほしい。記録（日時・場所・内容のメモ）を残しておくことが有効。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card" id="c11">
+      <div class="case-header" onclick="toggleCase('c11')">
+        <div class="case-number">11</div>
+        <div class="case-title-wrap">
+          <div class="case-label label-red">性的ハラスメント</div>
+          <div class="case-title-text">生理・性生活について執拗に質問した</div>
+        </div>
+        <div class="severity-badge sev-critical">刑事事案</div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="case-body">
+        <div class="fact-box">
+          <div class="fact-title">実際に起きたこと</div>
+          女性スタッフが生理のため水中確認ができないことを始業前に告げたところ、責任者が「遅れたことはないか」「どのくらいの症状か」「付き合っている人はいるか」「性行為はどのくらいしていないか」と質問を続けた。
+        </div>
+        <div class="law-grid">
+          <div class="law-item">
+            <div class="law-name">性的ハラスメント（民法709条・不法行為）</div>
+            <div class="law-desc">業務に不要な性的・身体的プライバシーへの質問は、それ自体が重大な人権侵害。不法行為として損害賠償請求の対象となる。</div>
+          </div>
+          <div class="law-item">
+            <div class="law-name">パワーハラスメント（職場環境配慮義務違反）</div>
+            <div class="law-desc">責任者（上位者）による執拗な私的質問は、被害者が断りにくい状況を利用したパワハラに該当。会社は安全配慮義務違反として使用者責任を問われる。</div>
+          </div>
+        </div>
+        <div class="point-box">
+          <div class="point-title">業務上確認が必要な情報とそうでない情報</div>
+          <p>「水中確認ができない」という業務上の情報は確認できる。しかし「症状の程度」「交際相手の有無」「性生活」は<strong style="color:var(--green)">いかなる業務上の理由も存在しない性的プライバシー</strong>。これを聞いた瞬間、セクシャルハラスメントとして成立する。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card" id="c12">
+      <div class="case-header" onclick="toggleCase('c12')">
+        <div class="case-number">12</div>
+        <div class="case-title-wrap">
+          <div class="case-label label-amber">職権濫用・業務妨害</div>
+          <div class="case-title-text">アルバイト先の勧誘をスタッフに行い業務中にサルサを踊った</div>
+        </div>
+        <div class="severity-badge sev-serious">重大</div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="case-body">
+        <div class="fact-box">
+          <div class="fact-title">実際に起きたこと</div>
+          自身のアルバイト先のカフェで行われるサルサダンスイベントへの来場を、勤務中のスタッフに勧誘。「無理強いはしていない」と主張。
+        </div>
+        <div class="law-grid">
+          <div class="law-item amber">
+            <div class="law-name">パワーハラスメント（優越的地位の利用）</div>
+            <div class="law-desc">「断ったら来年シフトを減らされるかも」という心理的圧力が生まれた時点でパワハラ成立。本人の主観（無理強いしていない）は無関係。相手が「断りにくい」と感じた客観的状況が問われる。</div>
+          </div>
+          <div class="law-item amber">
+            <div class="law-name">職務専念義務違反・利益相反行為</div>
+            <div class="law-desc">公費（委託費）で雇われている業務時間内に、私的な副業（カフェの集客）を行うのは利益相反。学校という公共施設を私的なビジネス勧誘の場として使用する行為も問題。</div>
+          </div>
+        </div>
+        <div class="point-box">
+          <div class="point-title">「無理強いしていない」は免罪符にならない</div>
+          <p>ハラスメントの判断基準は加害者の主観ではなく<strong style="color:var(--green)">被害者が感じた苦痛・被った不利益</strong>。上下関係がある場合、断れる状況を作っていなければ強制と同義。</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /panel-c -->
+
+  <!-- ===== QUIZ ===== -->
+  <div id="quiz" class="panel">
+    <div class="score-display">
+      <div class="score-num" id="scoreNum">0 / 0</div>
+      <p>正解数（回答済み問題）</p>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progressBar" style="width:0%"></div>
+    </div>
+
+    <div class="quiz-section" id="quizContainer"></div>
+  </div>
+
+  <!-- ===== PLEDGE ===== -->
+  <div id="pledge" class="panel">
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-icon">⚖</div>
+        <h3>法的責任が問われた行為</h3>
+        <p class="highlight">12件</p>
+      </div>
+      <div class="summary-card">
+        <div class="summary-icon">🚨</div>
+        <h3>即時解任相当の違反</h3>
+        <p class="highlight">8件</p>
+      </div>
+      <div class="summary-card">
+        <div class="summary-icon">👶</div>
+        <h3>守るべきもの</h3>
+        <p>子どもの命</p>
+      </div>
+    </div>
+
+    <div class="pledge-box">
+      <h3>責任者・監視員 誓約事項</h3>
+      <p>本研修で学んだ事例を踏まえ、以下の事項を遵守することを誓います。</p>
+      <div class="pledge-items">
+        <div class="pledge-item">仕様書に記載されたすべての業務規程を厳守する（人員配置・水着着用・待機義務を含む）</div>
+        <div class="pledge-item">学校の水道・電気・施設を私的目的に使用しない</div>
+        <div class="pledge-item">勤務時間中はスマホの私的使用を行わない</div>
+        <div class="pledge-item">学校敷地内では喫煙を一切行わない（健康増進法遵守）</div>
+        <div class="pledge-item">利用者・スタッフへのあらゆるハラスメントを行わない</div>
+        <div class="pledge-item">「会社に内緒で」という指示には従わず、上位管理者に報告する</div>
+        <div class="pledge-item">ハラスメント被害を受けた・目撃した場合は速やかに管理者に報告する</div>
+        <div class="pledge-item">「責任者」の立場は施設・スタッフを守る義務であり、特権ではないことを理解する</div>
+      </div>
+      <div class="sign-area">
+        <div class="sign-field">日付：　　　年　月　日</div>
+        <div class="sign-field">氏名（署名）：</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /tabs-container -->
+
+<script>
+  // ===== TAB SWITCHING =====
+  function showPanel(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // ===== ACCORDION =====
+  function toggleCase(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+
+  // ===== QUIZ DATA =====
+  const quizData = [
+    {
+      q: "仕様書に「監視員2名以上配置」と書かれている。来場者が3人だったので責任者が判断し1名体制にした。この行為は？",
+      opts: ["客が少ないので合理的な判断", "責任者に裁量があるので問題ない", "仕様書違反であり、事故時は重過失の根拠になる", "当日に上司へ報告すれば問題ない"],
+      correct: 2,
+      explanation: "<strong>仕様書の人員配置は発注者（自治体・学校）との絶対的な契約事項</strong>。現場責任者に変更権限はありません。客数に関わらず、1名体制時に事故が発生した場合、「予見可能な危険を回避しなかった」として業務上過失致死傷罪に問われます。"
+    },
+    {
+      q: "勤務中、休憩時間に私物のスマホを学校のコンセントで充電した。これは何罪に相当する可能性があるか？",
+      opts: ["罪にはならない（微量のため）", "電気窃盗罪（刑法245条）", "器物損壊罪", "業務妨害罪"],
+      correct: 1,
+      explanation: "<strong>刑法245条は「電気は財物とみなす」</strong>と規定しています。無断使用は微量であっても窃盗罪（電気窃盗）の構成要件を満たす可能性があります。また、スマホを操作中は監視が途切れるため、業務専念義務違反にもなります。"
+    },
+    {
+      q: "仕様書に「勤務中は水着を着用すること」と明記されている。水中確認が終わったので「気持ち悪いだろうから脱いでいいよ」と部下に告げた。問題はあるか？",
+      opts: ["水中確認後は不要なので問題ない", "契約違反の教唆であり、事故時は責任者にも過失責任が問われる", "部下への配慮として評価される", "口頭の指示なので記録がなければ問題ない"],
+      correct: 1,
+      explanation: "<strong>水着は「緊急時に即座に入水救助できる状態を保つ」ための装備</strong>。退勤まで着用義務があります。「脱いでいい」という指示は部下への契約違反教唆であり、その状態で事故が起きた場合、指示した責任者にも重過失が問われます。"
+    },
+    {
+      q: "学校の主事から「良かったらひとつどうぞ」と学校の柿を勧められた。全部採って持ち帰った。法的にどう評価されるか？",
+      opts: ["許可があったので問題ない", "主事の許可があれば全部とっても合法", "「ひとつ」の許可を超える採取は窃盗罪の可能性", "学校の植物は誰でも採っていい"],
+      correct: 2,
+      explanation: "<strong>「ひとつ」の許可は「ひとつ」に限定</strong>されます。それを超えた分は占有者（学校）の意思に反する取得として窃盗罪が成立する可能性があります。この「自分に都合よく拡大解釈する」思考回路が、仕様書違反や安全基準の改ざんにもつながります。"
+    },
+    {
+      q: "学校敷地内での喫煙は、どの法律に違反するか？",
+      opts: ["マナーの問題で法律違反ではない", "健康増進法（第一種施設の敷地内全面禁煙）", "軽犯罪法", "建造物侵入罪"],
+      correct: 1,
+      explanation: "<strong>2020年4月施行の改正健康増進法</strong>により、学校は「第一種施設」として敷地内全面禁煙が義務付けられました。校舎内だけでなく、グラウンド・プールサイドを含む敷地全域が対象で、違反継続時は30万円以下の過料が科されます。"
+    },
+    {
+      q: "責任者から「今日だけ特別ですよ」と持ち込み禁止の浮き輪の使用を許可され、「会社には内緒にしておいて」と言われたスタッフはどう行動すべきか？",
+      opts: ["責任者の指示に従う", "「内緒」の指示には従う義務がないため、上位管理者に報告する", "自分が関与していないので放置する", "浮き輪の使用は止めるが内緒には従う"],
+      correct: 1,
+      explanation: "<strong>「会社に内緒で」という指示には従う義務がありません</strong>。それはあなたを守る指示ではなく、上司の保身のためにあなたをリスク（共犯者）に巻き込む言葉です。禁止品の許可は安全基準の独断変更であり、口止めはパワーハラスメントです。速やかに上位管理者に報告してください。"
+    },
+    {
+      q: "責任者が業務中、スタッフに自身のアルバイト先のイベント来場を勧誘した。「断るのは自由」と言っているが、これは問題か？",
+      opts: ["本人が「断るのは自由」と言っているので問題ない", "業務時間外なら問題ない", "優越的立場を使った勧誘はパワハラに相当し、業務時間中は職務専念義務違反でもある", "プライベートな誘いなので職場のルールの範囲外"],
+      correct: 2,
+      explanation: "ハラスメントの判断基準は<strong>加害者の主観ではなく被害者が感じた苦痛</strong>です。責任者という立場があれば「断ったら職場での扱いが悪くなる」という心理的圧力が生まれます。また、業務時間中に自身の副業（集客）活動を行うことは職務専念義務違反・利益相反行為です。"
+    },
+    {
+      q: "監視員の制服（Tシャツ）にブラのパッドを縫い付けていた。仕様書には「勤務中は水着を着用」とある。問題か？",
+      opts: ["私服の改造は個人の自由", "水着を着ていれば問題ない", "入水救助を想定しない改造は、救助意思の欠如を示す契約違反の証拠になり得る", "更衣室で直せば問題ない"],
+      correct: 2,
+      explanation: "ユニフォームへの私的加工は原則として許可が必要です。さらに<strong>「入水救助を前提としない」改造</strong>は、緊急時に装備として機能しない状態を意図的に作り出すものとして、「救助する意思がなかった」と判断される材料になり得ます。"
+    }
+  ];
+
+  // ===== RENDER QUIZ =====
+  let scores = new Array(quizData.length).fill(null);
+  function renderQuiz() {
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = quizData.map((q, qi) => `
+      <div class="quiz-card" id="qcard${qi}">
+        <div class="quiz-q"><span class="q-num">Q${qi+1}</span>${q.q}</div>
+        <div class="quiz-options">
+          ${q.opts.map((o, oi) => `
+            <button class="quiz-opt" onclick="answerQ(${qi},${oi})" id="opt${qi}-${oi}">
+              ${['ア','イ','ウ','エ'][oi]}. ${o}
+            </button>
+          `).join('')}
+        </div>
+        <div class="quiz-answer" id="qa${qi}">
+          ${qi === q.correct ? '' : `<strong>✓ 正解：${['ア','イ','ウ','エ'][q.correct]}. ${q.opts[q.correct]}</strong><br><br>`}
+          ${q.explanation}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function answerQ(qi, oi) {
+    if (scores[qi] !== null) return;
+    const q = quizData[qi];
+    const isCorrect = oi === q.correct;
+    scores[qi] = isCorrect ? 1 : 0;
+
+    // Disable all options
+    for (let i = 0; i < q.opts.length; i++) {
+      const btn = document.getElementById(`opt${qi}-${i}`);
+      btn.disabled = true;
+      if (i === q.correct) btn.classList.add('correct');
+      else if (i === oi && !isCorrect) btn.classList.add('wrong');
+    }
+    document.getElementById(`qa${qi}`).classList.add('show');
+    updateScore();
+  }
+
+  function updateScore() {
+    const answered = scores.filter(s => s !== null).length;
+    const correct = scores.filter(s => s === 1).length;
+    document.getElementById('scoreNum').textContent = `${correct} / ${answered}`;
+    document.getElementById('progressBar').style.width = `${(answered / quizData.length) * 100}%`;
+  }
+
+  renderQuiz();
+</script>
+</body>
+</html>
